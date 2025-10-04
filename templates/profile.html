@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Profile</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(120deg, #a1c4fd, #c2e9fb);
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 50px auto;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .top-buttons {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .top-buttons a {
+            background: #4c84ff;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .top-buttons a.logout {
+            background: #dc3545;
+        }
+
+        .top-buttons a:hover {
+            opacity: 0.85;
+        }
+
+        .card {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .details p {
+            font-size: 16px;
+            margin: 6px 0;
+        }
+
+        .details span {
+            font-weight: bold;
+            color: #4c84ff;
+        }
+
+        .courses ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .courses li {
+            background: #f0f4ff;
+            padding: 10px 15px;
+            margin: 6px 0;
+            border-radius: 10px;
+            font-weight: 500;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .courses li::before {
+            content: "✓";
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        @media(max-width:768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <div class="top-buttons">
+            <a href="{{ url_for('courses') }}">Back to Courses</a>
+            <a href="{{ url_for('logout') }}" class="logout">Logout</a>
+        </div>
+
+        <div class="card details">
+            <h2>User Details</h2>
+            <p><span>Name:</span> {{ user['name'] }}</p>
+            <p><span>Username:</span> {{ user['username'] }}</p>
+            <p><span>Email:</span> {{ user['email'] }}</p>
+            <p><span>Phone:</span> {{ user['phone'] }}</p>
+            <p><span>College:</span> {{ user['college'] }}</p>
+            <p><span>Admission No:</span> {{ user['admission_no'] }}</p>
+            <p><span>Registration No:</span> {{ user['reg_no'] }}</p>
+        </div>
+
+        <div class="card courses">
+            <h2>Registered Courses</h2>
+            {% if registered_courses %}
+            <ul>
+                {% for course in registered_courses %}
+                <li>{{ course }}</li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p style="text-align:center;color:#555;">You have not registered for any courses yet.</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+
+</html>
